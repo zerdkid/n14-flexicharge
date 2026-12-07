@@ -5,11 +5,9 @@ Two ways to use it:
 | | What | Needs |
 |---|---|---|
 | **A. `cli/flexicharge`** | Python CLI that sends the same WMI call iGameCenter sends | `acpi_call` module |
-| **B. `driver/`** | Kernel module that adds `charge_control_start_threshold` / `charge_control_end_threshold` to `/sys/class/power_supply/BAT0/`, so DE (tested on KDE Plasma) "battery charge limit" works | Linux ≥ 6.14 (tested to compile on 7.3), DKMS |
+| **B. `driver/`** | Kernel module that adds `charge_control_start_threshold` / `charge_control_end_threshold` to `/sys/class/power_supply/BAT0/`, so OS or DE (tested on KDE Plasma CACHYOS) "battery charge limit" works | Linux ≥ 6.14 (tested to compile on 7.3), DKMS |
 
 Both write real EC registers, the same ones iGameCenter writes. The setting is stored in the EC, so it survives reboot and is shared with other OS like Windows 11.
-
-> Not tested on hardware yet. Start with the read-only `status` command (step 1 below) and check it matches what iGameCenter shows.
 
 ---
 
