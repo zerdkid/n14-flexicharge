@@ -78,6 +78,9 @@ sudo flexicharge off               # charge to 100 %
 
 `status` prints which EC path was detected, the chip id, both registers and the raw bytes. Values other than the vendor steps of 10 need `--force`. `--ec xinhai|legacy` overrides detection. `raw REG [VALUE]` reads or writes one EC register for debugging.
 
+##Uninstall the Script
+```sudo rm /usr/local/bin/flexicharge```
+
 ## B. Kernel Driver (DKMS)
 Clone the repo first, then
 ```bash
