@@ -26,10 +26,10 @@ jobs:
 
       - name: Build executable
         run: |
-          pyinstaller --onefile cli/flexicharge
+          pyinstaller --onefile cli/flexicharge.py
 
       - name: Upload binary
         uses: actions/upload-artifact@v4
         with:
           name: flexicharge-bin
-          path: release
+          path: dist/flexicharge
