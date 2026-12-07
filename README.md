@@ -71,7 +71,7 @@ sudo ./cli/flexicharge off               # charge to 100 %
 
 `status` prints which EC path was detected, the chip id, both registers and the raw bytes. Values other than the vendor steps of 10 need `--force`. `--ec xinhai|legacy` overrides detection. `raw REG [VALUE]` reads or writes one EC register for debugging.
 
-## B. Kernel driver (DKMS)
+## B. Kernel Driver (DKMS)
 
 ```bash
 sudo cp -r driver /usr/src/colorful-n14-wmi-0.1.0
@@ -94,7 +94,7 @@ Module parameters: `force=1` skips the DMI check (sys_vendor `COLORFUL`, product
 
 CachyOS kernels are usually built with clang. The Makefile adds `LLVM=1` by itself when the kernel config has `CONFIG_CC_IS_CLANG=y`.
 
-## Uninstall
+## Uninstall the Driver
 
 ```bash
 sudo modprobe -r colorful-n14-wmi
