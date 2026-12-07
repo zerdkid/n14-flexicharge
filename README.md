@@ -77,18 +77,17 @@ sudo ./cli/flexicharge off               # charge to 100 %
 sudo cp -r driver /usr/src/colorful-n14-wmi-0.1.0
 sudo dkms install colorful-n14-wmi/0.1.0
 sudo modprobe colorful-n14-wmi          # it also auto-loads on boot via the WMI alias
-sudo dmesg | grep colorful               # EC chip id, access path, current state
-
-cat /sys/class/power_supply/BAT0/charge_control_{start,end}_threshold
-echo 60 | sudo tee /sys/class/power_supply/BAT0/charge_control_start_threshold
-echo 80 | sudo tee /sys/class/power_supply/BAT0/charge_control_end_threshold
-echo 100 | sudo tee /sys/class/power_supply/BAT0/charge_control_end_threshold   # = off
 ```
+Check if the driver works on CLI.
+```bash
+cat /sys/class/power_supply/BAT0/charge_control_{start,end}_threshold
+```
+If it return with number, the installation is complete. On KDE Plasma, set the Charge Limit on System Settings -> Power Management -> Advanced Power Settings. Other WM/DE may vary.
+<img width="1025" height="748" alt="image" src="https://github.com/user-attachments/assets/eae7c9a2-e121-4051-aa04-2b7677eb3e05" />
 
 Semantics:
 * `end_threshold` 1–99 turns FlexiCharge on at that stop value. 100 turns it off (iGameCenter's "charge to max"). When off, the driver reads it back as 100.
 * `start_threshold` 0–99 is written as is. If you set end at or below the stored start, the driver lowers start to end − 10.
-* KDE Plasma (System Settings → Power Management → "Charge limit", through UPower/PowerDevil) uses these two files.
 
 Module parameters: `force=1` skips the DMI check (sys_vendor `COLORFUL`, product `N14*`). `ec_mode=0|1` forces the memory or I/O path.
 
