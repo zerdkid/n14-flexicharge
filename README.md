@@ -54,12 +54,14 @@ It returns the value that was read, or `0x80000001` when the signature is wrong.
 ---
 
 ## A. CLI
-
+### 1. Install and probe `acpi_call` to your kernel
 ```bash
 # acpi_call: Arch/CachyOS package acpi_call-dkms (or your kernel's acpi_call package)
 sudo pacman -S acpi_call-dkms
 sudo modprobe acpi_call
-
+```
+### 2. Execute the python script
+```bash
 sudo ./cli/flexicharge status            # 1. read-only, check first
 sudo ./cli/flexicharge custom 60 80      # FlexiCharge on, 60–80 %
 sudo ./cli/flexicharge on                # vendor default 70–80 %
