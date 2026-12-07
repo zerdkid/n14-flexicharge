@@ -54,25 +54,32 @@ It returns the value that was read, or `0x80000001` when the signature is wrong.
 ---
 
 ## A. CLI
-### 1. Install and probe `acpi_call` to your kernel
+### 1. Install and Probe `acpi_call` to Your Kernel
 ```bash
 # acpi_call: Arch/CachyOS package acpi_call-dkms (or your kernel's acpi_call package)
 sudo pacman -S acpi_call-dkms
 sudo modprobe acpi_call
 ```
-### 2. Execute the python script
+### 2. Install and Execute the Python Script
+Clone the repo
 ```bash
-sudo ./cli/flexicharge status            # 1. read-only, check first
-sudo ./cli/flexicharge custom 60 80      # FlexiCharge on, 60–80 %
-sudo ./cli/flexicharge on                # vendor default 70–80 %
-sudo ./cli/flexicharge off               # charge to 100 %
-./cli/flexicharge --dry-run custom 60 80 # only print the acpi_call commands
+git clone https://github.com/zerdkid/n14-flexicharge
+cd ~/n14-flexicharge
+```
+Install the Python script so it can run from your terminal.
+```bash
+sudo install -Dm755 cli/flexicharge.py /usr/local/bin/flexicharge
+flexicharge --dry-run custom 60 80 # only print the acpi_call commands
+sudo flexicharge status            # Read-only, displaying your current FlexiCharge status
+sudo flexicharge custom 60 80      # FlexiCharge on, 60–80 %
+sudo flexicharge on                # vendor default 70–80 %
+sudo flexicharge off               # charge to 100 %
 ```
 
 `status` prints which EC path was detected, the chip id, both registers and the raw bytes. Values other than the vendor steps of 10 need `--force`. `--ec xinhai|legacy` overrides detection. `raw REG [VALUE]` reads or writes one EC register for debugging.
 
 ## B. Kernel Driver (DKMS)
-
+Clone the repo first, then
 ```bash
 sudo cp -r driver /usr/src/colorful-n14-wmi-0.1.0
 sudo dkms install colorful-n14-wmi/0.1.0
@@ -83,6 +90,7 @@ Check if the driver works on CLI.
 cat /sys/class/power_supply/BAT0/charge_control_{start,end}_threshold
 ```
 If it return with number, the installation is complete. On KDE Plasma, set the Charge Limit on System Settings -> Power Management -> Advanced Power Settings. Other WM/DE may vary.
+
 <img width="1025" height="748" alt="image" src="https://github.com/user-attachments/assets/eae7c9a2-e121-4051-aa04-2b7677eb3e05" />
 
 Notes:
