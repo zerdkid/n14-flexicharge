@@ -85,7 +85,7 @@ cat /sys/class/power_supply/BAT0/charge_control_{start,end}_threshold
 If it return with number, the installation is complete. On KDE Plasma, set the Charge Limit on System Settings -> Power Management -> Advanced Power Settings. Other WM/DE may vary.
 <img width="1025" height="748" alt="image" src="https://github.com/user-attachments/assets/eae7c9a2-e121-4051-aa04-2b7677eb3e05" />
 
-Semantics:
+Notes:
 * `end_threshold` 1–99 turns FlexiCharge on at that stop value. 100 turns it off (iGameCenter's "charge to max"). When off, the driver reads it back as 100.
 * `start_threshold` 0–99 is written as is. If you set end at or below the stored start, the driver lowers start to end − 10.
 
